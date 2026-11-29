@@ -1,4 +1,4 @@
-// Revolutions Lab — app logic (Lab Learning Architecture)
+// History Lab — app logic (Lab Learning Architecture)
 (function () {
   const KEY = "revlab-progress";
   const INTERVALS = [1, 3, 7, 14, 30, 60]; // days, by review box
@@ -94,7 +94,7 @@
   function home() {
     const nl = nextLesson(), due = dueItems(), done = Object.keys(S.mastered).filter((id) => LESSONS.some((l) => l.id === id)).length;
     const didToday = S.lastLessonDay === today();
-    let h = `<header><h1>Revolutions Lab</h1><p class="sub">VCE History: Revolutions · Unit 3 Russia · Unit 4 France</p></header>`;
+    let h = `<header><h1>History Lab</h1><p class="sub">VCE History: Revolutions · Unit 3 Russia · Unit 4 France</p></header>`;
     h += `<div class="progress"><div style="width:${(100 * done / LESSONS.length).toFixed(0)}%"></div></div><p class="small">${done} of ${LESSONS.length} lessons mastered</p>`;
     if (due.length) h += `<button class="card action" id="rev"><b>Review</b><span>${due.length} item${due.length > 1 ? "s" : ""} due · do this first</span></button>`;
     if (nl) h += `<button class="card action primary" id="go"><b>${didToday ? "Next lesson (optional today)" : "Today's lesson"}</b><span>Lesson ${LESSONS.indexOf(nl) + 1}: ${esc(nl.title)}</span>${didToday ? `<em>You've done today's lesson. One a day is recommended, but you can carry on.</em>` : ""}</button>`;
